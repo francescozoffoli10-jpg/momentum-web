@@ -69,6 +69,29 @@ export default defineConfig({
                 ])
               ),
 
+            // ── App Momentum ─────────────────────────────────────────────────
+            // SEPARADO a propósito. Nada de acá sale en el website: es contenido
+            // del app que reemplaza a Lealto. Va al final y con divisor para que
+            // quien edita el sitio no lo confunda con Tenants o Eventos.
+            S.divider(),
+            S.listItem().title('📱 App Momentum — no sale en el sitio')
+              .child(
+                S.list().title('App Momentum').items([
+                  S.listItem().title('🎟 Cupones — Lindora')
+                    .child(S.documentList().title('Cupones Lindora')
+                      .filter('_type == "cuponApp" && site == "lindora"')
+                      .defaultOrdering([{ field: 'hasta', direction: 'asc' }])),
+                  S.listItem().title('🎟 Cupones — Escazú')
+                    .child(S.documentList().title('Cupones Escazú')
+                      .filter('_type == "cuponApp" && site == "escazu"')
+                      .defaultOrdering([{ field: 'hasta', direction: 'asc' }])),
+                  S.listItem().title('🎟 Cupones — Pinares')
+                    .child(S.documentList().title('Cupones Pinares')
+                      .filter('_type == "cuponApp" && site == "pinares"')
+                      .defaultOrdering([{ field: 'hasta', direction: 'asc' }])),
+                ])
+              ),
+
           ]),
     }),
     visionTool(),
