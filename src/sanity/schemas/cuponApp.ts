@@ -14,7 +14,7 @@
 
 export const cuponApp = {
   name: 'cuponApp',
-  title: 'Cupón del app',
+  title: 'Cupón del app 🚧 (en desarrollo)',
   type: 'document',
   groups: [
     { name: 'que',     title: 'Qué ofrece', default: true },
@@ -23,6 +23,20 @@ export const cuponApp = {
     { name: 'limites', title: 'Límites'    },
   ],
   fields: [
+    {
+      // Un cartel arriba del formulario. Es un campo de sólo lectura que no
+      // guarda nada: existe para que quien abra esto por error entienda en dos
+      // segundos qué es y no lo confunda con contenido del website.
+      name: 'aviso', title: '🚧 Esto es del APP, no del website',
+      type: 'string',
+      readOnly: true,
+      initialValue: 'App Momentum en desarrollo — todavía no está publicada. Nada de acá sale en momentumcostarica.com.',
+      description:
+        'Esta sección alimenta el app de Momentum, que está EN DESARROLLO y todavía no se ha lanzado. ' +
+        'Nada de lo que se cargue acá aparece en el website. Si no sabés qué es esto, no lo toqués: ' +
+        'preguntale a Francesco antes de crear, editar o borrar.',
+      group: 'que',
+    },
     {
       name: 'site', title: 'Sede',
       description: 'En cuál centro aparece el cupón dentro del app.',
